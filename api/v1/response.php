@@ -1,6 +1,4 @@
 <?php
-// api/v1/Response.php
-
 class Response {
     
     /**
