@@ -2,11 +2,11 @@
 require_once '../db_connect.php';
 require_once '../response.php';
 require_once '../config.php';
-require_once '../api_key.php';
+require_once '../validate.php';
 
 
 // Validate API key if required
-if (API_KEY_REQUIRED) {
+if (API_KEY) {
     $validator = new ApiKeyValidator();
     $validator->validate();
 }
@@ -19,7 +19,7 @@ $method = $_SERVER['REQUEST_METHOD'];
 try {
     switch($method) {
         case 'GET':
-            // Check if searching by RFID or ID
+            // Check if searching by RFID
             if(isset($_GET['rfid'])) {
                 $rfid = $conn->real_escape_string($_GET['rfid']);
                 

@@ -60,13 +60,6 @@ class ApiKeyValidator {
         $update_sql = "UPDATE api_keys SET last_used = NOW() WHERE id = " . $key_data['id'];
         $this->conn->query($update_sql);
         
-        return $key_data; // Return key data if needed
-    }
-    
-    /**
-     * Generate a new secure API key
-     */
-    public static function generateKey() {
-        return bin2hex(random_bytes(32)); // 64 character key
+        return $key_data;
     }
 }
